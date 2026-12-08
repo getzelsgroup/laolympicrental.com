@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LA Second-Home Vacation Rental Proposal Tracker | LA Olympic Rental</title>
 <meta name="description" content="Status of the proposal to allow second-home short-term rentals in the City of Los Angeles for the 2028 Games. Not adopted as of December 2026; tracked and updated.">
@@ -65,7 +64,7 @@
     <li>Enforcement funding for the existing Home-Sharing rules, which the new administration has said it wants to strengthen.</li>
   </ul>
   <p>When any of these move, we update this page. If your decision cannot wait, ask about your specific address.</p>
-  <form class="leadform" action="https://formsubmit.co/nathaniel@getzelshomes.com" method="POST"><input type="hidden" name="_subject" value="New LA Olympic Rental lead"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <form class="leadform" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="f5359e23-9544-4b3f-a678-13a17f7d2217"><input type="hidden" name="subject" value="New LA Olympic Rental lead (second-home-proposal)"><input type="hidden" name="from_name" value="LA Olympic Rental website"><input type="hidden" name="source_page" value="https://laolympicrental.com/second-home-proposal.html"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
   <h2>Want to know the moment this changes?</h2>
   <p class="formnote">Send your address and Nathaniel will tell you what the current rules allow at your home, and flag it if the proposal moves.</p>
   <input type="hidden" name="form" value="owner-tracker">
@@ -79,6 +78,7 @@
   </div>
   <label class="consent"><input type="checkbox" name="consent_contact" value="yes" required><span>I agree that Getzels Group may call and text me at the number I gave about my inquiry, including by automated means. Consent is not a condition of buying or renting anything. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
   <button class="fbtn" type="submit">Send to Nathaniel</button>
+  <div class="formstatus" role="status" aria-live="polite"></div>
   <p class="fine-print">By sending, you agree to our <a href="privacy.html">privacy policy</a>, including the notice at collection required by California law. We use your details only to answer your inquiry.</p>
 </form>
 </section>
@@ -120,5 +120,20 @@
     </div>
   </div>
 </footer>
+<script>
+document.querySelectorAll('form.leadform').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button[type=submit]'),s=f.querySelector('.formstatus');
+    b.disabled=true;var t=b.textContent;b.textContent='Sending...';s.className='formstatus';s.textContent='';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+    .then(function(r){return r.json()}).then(function(j){
+      if(j.success){f.reset();s.className='formstatus ok';s.textContent='Thank you. Nathaniel received your message and will call or text you personally.';}
+      else{throw new Error('x')}
+    }).catch(function(){s.className='formstatus err';s.innerHTML='Something went wrong. Please call or text <a href="tel:+18185355337">(818) 535-5337</a> or email <a href="mailto:nathaniel@getzelshomes.com">nathaniel@getzelshomes.com</a>.';})
+    .finally(function(){b.disabled=false;b.textContent=t;});
+  });
+});
+</script>
 </body>
 </html>
